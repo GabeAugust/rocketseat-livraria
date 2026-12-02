@@ -7,6 +7,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class Library {
     private List<Book> books = new ArrayList<>();
     private List<Author> authors = new ArrayList<>();
@@ -24,5 +25,23 @@ public class Library {
         for (Book book : books){
             System.out.println(book);
         }
+    }
+
+    public List<Book> searchBook(String term) {
+        String searchTerm = term.trim().toLowerCase();
+        List<Book> result = new ArrayList<>();
+
+        for (Book book : books) {
+            Author author = book.getAuthor();
+
+            boolean matchesId = String.valueOf(book.getId()).equals(searchTerm);
+            boolean matchesTitle = book.getTitle().toLowerCase().contains(searchTerm);
+            boolean matchesAuthor = author.getName().toLowerCase().contains(searchTerm);
+
+            if (matchesId || matchesTitle || matchesAuthor) {
+                result.add(book);
+            }
+        }
+        return result;
     }
 }

@@ -2,11 +2,9 @@ package com.gabeagust.livraria.service;
 
 import com.gabeagust.livraria.model.Book;
 import com.gabeagust.livraria.model.Library;
-import com.gabeagust.livraria.utils.BookCsvLoader;
 
 import java.io.IOException;
-import java.nio.file.Path;
-import java.util.ArrayList;
+import java.util.List;
 
 public class LibraryService {
     private final Library library;
@@ -21,5 +19,9 @@ public class LibraryService {
 
     public void listBooks(){
        library.listBooks();
+    }
+
+    public List<Book> searchBook(String term){
+        return library.searchBook(term);
     }
 }
