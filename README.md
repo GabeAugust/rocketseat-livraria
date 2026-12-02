@@ -32,7 +32,7 @@ Pré-requisito: JDK 21 ou superior.
 
 ```bash
 javac -d out $(find src -name "*.java")
-java -cp out Main
+java -cp out com.gabeagust.livraria.Main
 ```
 
 ## Próximos passos
