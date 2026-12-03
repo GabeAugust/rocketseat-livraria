@@ -66,7 +66,7 @@ public class Book {
     }
 
 
-    private static final DateTimeFormatter DATE_FORMAT =
+    static final DateTimeFormatter DATE_FORMAT =
             DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     @Override

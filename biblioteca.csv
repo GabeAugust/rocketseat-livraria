@@ -1,0 +1,21 @@
+bookTitle,authorName,customerName,customerEmail,loanDate,returnDate
+Dom Casmurro,Machado de Assis,Ana Souza,ana.souza@exemplo.com,2026-09-01,2026-09-12
+A Hora da Estrela,Clarice Lispector,Bruno Lima,bruno.lima@exemplo.com,2026-09-05,2026-09-20
+Vidas Secas,Graciliano Ramos,Carla Mendes,carla.mendes@exemplo.com,2026-09-08,2026-09-18
+O Cortiço,Aluísio Azevedo,Daniel Rocha,daniel.rocha@exemplo.com,2026-09-14,2026-09-28
+Capitães da Areia,Jorge Amado,Eduarda Alves,eduarda.alves@exemplo.com,2026-09-20,2026-10-02
+Grande Sertão: Veredas,João Guimarães Rosa,Felipe Costa,felipe.costa@exemplo.com,2026-09-25,2026-10-20
+Macunaíma,Mário de Andrade,Gabriela Nunes,gabriela.nunes@exemplo.com,2026-10-01,2026-10-11
+Dom Casmurro,Machado de Assis,Lucas Ferreira,lucas.ferreira@exemplo.com,2026-10-03,2026-10-15
+Iracema,José de Alencar,Henrique Dias,henrique.dias@exemplo.com,2026-10-05,2026-10-19
+A Hora da Estrela,Clarice Lispector,Isabela Martins,isabela.martins@exemplo.com,2026-10-10,2026-10-22
+Triste Fim de Policarpo Quaresma,Lima Barreto,Nicolas Barbosa,nicolas.barbosa@exemplo.com,2026-10-12,2026-10-26
+O Cortiço,Aluísio Azevedo,Thaís Moreira,thais.moreira@exemplo.com,2026-10-18,2026-10-30
+O Quinze,Rachel de Queiroz,Olívia Carvalho,olivia.carvalho@exemplo.com,2026-10-20,2026-11-02
+Grande Sertão: Veredas,João Guimarães Rosa,Karina Teixeira,karina.teixeira@exemplo.com,2026-10-28,2026-11-15
+Capitães da Areia,Jorge Amado,João Ribeiro,joao.ribeiro@exemplo.com,2026-11-05,
+Iracema,José de Alencar,Rafaela Pinto,rafaela.pinto@exemplo.com,2026-11-10,
+Dom Casmurro,Machado de Assis,Mariana Gomes,mariana.gomes@exemplo.com,2026-11-20,
+Vidas Secas,Graciliano Ramos,Pedro Santos,pedro.santos@exemplo.com,2026-11-25,
+Macunaíma,Mário de Andrade,Samuel Araújo,samuel.araujo@exemplo.com,2026-11-28,
+O Quinze,Rachel de Queiroz,Vinícius Cardoso,vinicius.cardoso@exemplo.com,2026-12-01,
