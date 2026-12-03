@@ -11,18 +11,8 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Menu {
-    private Scanner scanner = new Scanner(System.in);
-    private boolean exit = false;
+    private final Scanner scanner = new Scanner(System.in);
     private final LibraryService libraryService = new LibraryService(new Library());
-    private String menu = """
-            ==========Menu=========
-            1 - Listar Livros
-            2 - Adicionar Livro
-            3 - Buscar Livro
-            4 - Listar Clientes
-            5 - Adicionar Cliente
-            """;
-    private Integer option = null;
 
     public Menu() throws IOException {
     }
@@ -50,11 +40,23 @@ public class Menu {
     }
 
     public void exibirMenu(){
+        boolean exit = false;
         while (!exit){
+            String menu = """
+                    ==========Menu=========
+                    1 - Listar Livros
+                    2 - Adicionar Livro
+                    3 - Buscar Livro
+                    4 - Listar Clientes
+                    5 - Adicionar Cliente
+                    """;
             System.out.print(menu);
-            option = Integer.parseInt(scanner.nextLine());
+            int option = Integer.parseInt(scanner.nextLine());
 
             switch (option){
+                case 0:
+                    System.out.println("Encerrando...");
+                    exit = true;
                 case 1:
                     System.out.println("====Livros======");
                     System.out.println();
