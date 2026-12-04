@@ -126,6 +126,7 @@ public class Menu {
                     5 - Adicionar Cliente
                     6 - Cadastrar Emprestimo
                     7 - Listar Emprestimos
+                    8 - Devolver Livro
                     """;
             System.out.print(menu);
             int option = Integer.parseInt(scanner.nextLine());

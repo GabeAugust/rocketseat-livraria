@@ -9,10 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LoanService {
-    private final Library library;
 
-    public LoanService(Library library) {
-        this.library = library;
+
+    public LoanService() {
     }
 
     public Loan createLoan(Customer customer, Book book) {
@@ -21,32 +20,31 @@ public class LoanService {
         }
         Loan loan = new Loan(customer, book);
         book.setAvailable(false);
-        library.addLoan(loan);
         return loan;
     }
+//
+//    public void returnBook(Book book) {
+//        Loan loan = findActiveLoan(book);
+//        loan.markAsReturned();
+//        book.setAvailable(true);
+//    }
 
-    public void returnBook(Book book) {
-        Loan loan = findActiveLoan(book);
-        loan.markAsReturned();
-        book.setAvailable(true);
-    }
+//    public List<Loan> listActiveLoans() {
+//        List<Loan> result = new ArrayList<>();
+//        for (Loan loan : library.getLoans()) {
+//            if (loan.isActive()) {
+//                result.add(loan);
+//            }
+//        }
+//        return result;
+//    }
 
-    public List<Loan> listActiveLoans() {
-        List<Loan> result = new ArrayList<>();
-        for (Loan loan : library.getLoans()) {
-            if (loan.isActive()) {
-                result.add(loan);
-            }
-        }
-        return result;
-    }
-
-    private Loan findActiveLoan(Book book) {
-        for (Loan loan : library.getLoans()) {
-            if (loan.getBook().equals(book) && loan.isActive()) {
-                return loan;
-            }
-        }
-        throw new IllegalStateException("Esse livro não está emprestado");
-    }
+//    private Loan findActiveLoan(Book book) {
+//        for (Loan loan : library.getLoans()) {
+//            if (loan.getBook().equals(book) && loan.isActive()) {
+//                return loan;
+//            }
+//        }
+//        throw new IllegalStateException("Esse livro não está emprestado");
+//    }
 }

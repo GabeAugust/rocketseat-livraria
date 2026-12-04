@@ -1,10 +1,6 @@
 package com.gabeagust.livraria.model;
 
-import com.gabeagust.livraria.model.Book;
-import com.gabeagust.livraria.model.Customer;
-
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 
 import static com.gabeagust.livraria.model.Book.DATE_FORMAT;
 
@@ -15,7 +11,8 @@ public class Loan {
     private final Customer customer;
     private final Book book;
     private LocalDate loanDate = LocalDate.now();
-    private LocalDate returnDate; // null enquanto o livro não volta
+    private LocalDate returnDate;// null enquanto o livro não volta
+    private boolean isClosed = false;
 
     public Loan(Customer customer, Book book) {
         this.customer = customer;
@@ -57,11 +54,16 @@ public class Loan {
         return id;
     }
 
+    public boolean isClosed(){return isClosed;}
+
+    public void setClosed(boolean closed) {
+        isClosed = closed;
+    }
+
     @Override
     public String toString() {
-        String status = isActive()
-                ? "Ativo há %d dias".formatted(ChronoUnit.DAYS.between(loanDate, LocalDate.now()))
-                : "Devolvido em " + returnDate.format(DATE_FORMAT);
+
+        String ativo = isClosed ? "O livro ja foi devolvido" : "devolução pendendte";
 
         return """
             Empréstimo #%d
@@ -76,7 +78,8 @@ public class Loan {
                 customer.getName(),
                 customer.getEmail(),
                 loanDate.format(DATE_FORMAT),
-                status
+                ativo
+
         );
     }
 

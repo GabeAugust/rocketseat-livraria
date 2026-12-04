@@ -48,7 +48,7 @@ public class Library {
 
     public void listLoans() {
         for(Loan loan: loans){
-            System.out.println(loan);
+            if (!loan.isClosed()) System.out.println(loan);
         }
     }
 

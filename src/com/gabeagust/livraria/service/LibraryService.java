@@ -14,7 +14,7 @@ public class LibraryService {
 
     public LibraryService(Library library) throws IOException {
         this.library = new Library();
-        loanService = new LoanService(library);
+        loanService = new LoanService();
     }
 
     public void addBook(Book book){
@@ -34,8 +34,11 @@ public class LibraryService {
     public  void listCustomers(){library.listCustomer();}
 
     public void listLoans(){library.listLoans();}
+
     public void registerLoan(Customer customer, Book book){
-        loanService.createLoan(customer,book);
+        Loan createdLoan =  loanService.createLoan(customer,book);
+        library.addLoan(createdLoan);
+
     }
 
     public List<Book> searchBook(String term){
