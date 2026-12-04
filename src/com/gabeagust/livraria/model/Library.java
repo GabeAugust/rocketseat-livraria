@@ -48,7 +48,7 @@ public class Library {
 
     public void listLoans() {
         for(Loan loan: loans){
-            if (!loan.isClosed()) System.out.println(loan);
+            if (loan.isActive()) System.out.println(loan);
         }
     }
 
@@ -56,7 +56,7 @@ public class Library {
         return new BookSearch(books).search(term);
     }
 
-    public List<Customer> searchCustormer(String term){
+    public List<Customer> searchCustomer(String term){
         return new CustomerSearch(customers).search(term);
     }
 

@@ -40,14 +40,14 @@ public class BookSearch {
         String title = book.getTitle().toLowerCase();
         String author = book.getAuthor().getName().toLowerCase();
 
-        if (String.valueOf(book.getId()).equals(term)) return 100; // id exato
-        if (title.equals(term)) return 90;                         // título exato
-        if (title.startsWith(term)) return 70;                     // começo do título
-        if ((" " + title).contains(" " + term)) return 50;         // começo de outra palavra do título
-        if (author.startsWith(term)) return 40;                    // começo do nome do autor
-        if ((" " + author).contains(" " + term)) return 35;        // começo do sobrenome do autor
-        if (title.contains(term)) return 30;                       // meio do título
-        if (author.contains(term)) return 10;                      // meio do nome do autor
-        return 0;                                                  // não encontrou
+        if (String.valueOf(book.getId()).equals(term)) return 100;
+        if (title.equals(term)) return 90;
+        if (title.startsWith(term)) return 70;
+        if ((" " + title).contains(" " + term)) return 50;
+        if (author.startsWith(term)) return 40;
+        if ((" " + author).contains(" " + term)) return 35;
+        if (title.contains(term)) return 30;
+        if (author.contains(term)) return 10;
+        return 0;
     }
 }

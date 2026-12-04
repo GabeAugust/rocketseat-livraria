@@ -5,16 +5,15 @@ import com.gabeagust.livraria.model.Customer;
 import com.gabeagust.livraria.model.Library;
 import com.gabeagust.livraria.model.Loan;
 
-import java.io.IOException;
 import java.util.List;
 
 public class LibraryService {
     private final Library library;
     private final LoanService loanService;
 
-    public LibraryService(Library library) throws IOException {
-        this.library = new Library();
-        loanService = new LoanService();
+    public LibraryService(Library library) {
+        this.library = library;
+        this.loanService = new LoanService();
     }
 
     public void addBook(Book book){
@@ -45,8 +44,8 @@ public class LibraryService {
         return library.searchBook(term);
     }
 
-    public List<Customer> searchCustormer(String term){
-        return library.searchCustormer(term);
+    public List<Customer> searchCustomer(String term){
+        return library.searchCustomer(term);
     }
 
     public void markBookAsDelivered(int loanId) {

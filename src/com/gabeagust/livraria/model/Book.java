@@ -2,12 +2,11 @@ package com.gabeagust.livraria.model;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.Random;
 
 public class Book {
+    private static int nextId = 1;
 
-    Random random = new Random();
-    private final Integer id = random.nextInt(); ;
+    private final Integer id = nextId++;
     private String title;
     private Author author;
     private Boolean available;

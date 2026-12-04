@@ -1,10 +1,9 @@
 package com.gabeagust.livraria.model;
 
-import java.util.Random;
-
 public class Customer {
-    Random random = new Random();
-    private final Integer id = random.nextInt();
+    private static int nextId = 1;
+
+    private final Integer id = nextId++;
     private String name;
     private String email;
 
@@ -15,7 +14,7 @@ public class Customer {
 
     private void setEmail(String email) {
         if (email == null || !email.matches("^[\\w.+-]+@[\\w-]+\\.[\\w.]+$")){
-           System.err.println("Email inválido");
+            throw new IllegalArgumentException("E-mail inválido: " + email);
         }
 
         this.email = email;

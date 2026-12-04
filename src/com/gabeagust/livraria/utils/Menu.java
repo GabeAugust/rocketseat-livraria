@@ -17,7 +17,7 @@ public class Menu {
     }
 
     private Book addBookMenu(){
-        System.out.println("Digite o titulo do seu livro");
+        System.out.println("Digite o título do seu livro");
 
         String title = scanner.nextLine();
 
@@ -57,7 +57,7 @@ public class Menu {
         Book book = found.get(0);
         System.out.println(book);
         if (!book.getAvailable()){
-            System.out.println("Esse livro nao pode ser alugado");
+            System.out.println("Esse livro não pode ser emprestado");
             return null;
         }
         System.out.println("Confirma esse livro? (s/n)");
@@ -67,7 +67,7 @@ public class Menu {
 
     private Customer selectCustomer() {
         System.out.println("Digite o nome, e-mail ou id do cliente:");
-        List<Customer> found = libraryService.searchCustormer(scanner.nextLine());
+        List<Customer> found = libraryService.searchCustomer(scanner.nextLine());
 
         if (found.isEmpty()) {
             System.out.println("Nenhum cliente encontrado");
@@ -81,40 +81,96 @@ public class Menu {
         return scanner.nextLine().equalsIgnoreCase("s") ? customer : null;
     }
 
-    private void teste(){
-        Customer customer = selectCustomer();
-        List<Loan> loans = libraryService.getLoans();
-        List<Loan> customerLoans = new ArrayList<>();
+    private void searchBookMenu() {
+        System.out.println("Digite o título, id ou autor para a busca");
+        List<Book> found = libraryService.searchBook(scanner.nextLine());
 
-        for (Loan loan : loans){
-            if (loan.getCustomer().equals(customer)){
-                customerLoans.add(loan);
-                System.out.println(loan);
-
-            }
-        }
-        if (customerLoans.isEmpty()){
-            System.out.println("Esse cliente nao tem nenhum emprestimo cadastrado");
+        if (found.isEmpty()) {
+            System.out.println("Nenhum livro encontrado");
             return;
         }
 
-        System.out.println("Digite o id do emprestimo para fechamento: ");
-        int numberLoan = scanner.nextInt();
-        scanner.nextLine();
-        System.out.println("Confirma esse a devolução desse emprestimo com esse número: " + numberLoan + " (s/n) ");
-        String option = scanner.nextLine();
-
-        if (option.equalsIgnoreCase("s")){
-            libraryService.markBookAsDelivered(numberLoan);
-        }else {
-            teste();
+        for (Book book : found) {
+            System.out.println(book);
         }
-
-
     }
 
+    private void addCustomerMenu() {
+        System.out.println("Adicionar Cliente");
+        System.out.println("Digite o nome do cliente");
+        String name = scanner.nextLine();
+        System.out.println("Digite o e-mail do cliente");
+        String email = scanner.nextLine();
 
-    public void exibirMenu(){
+        try {
+            libraryService.addCustomer(new Customer(name, email));
+            System.out.println("Cliente cadastrado");
+        } catch (IllegalArgumentException e) {
+            System.err.println(e.getMessage());
+        }
+    }
+
+    private void returnBook() {
+        Customer customer = selectCustomer();
+        if (customer == null) return;
+
+        List<Loan> activeLoans = new ArrayList<>();
+        for (Loan loan : libraryService.getLoans()) {
+            if (loan.getCustomer().equals(customer) && loan.isActive()) {
+                activeLoans.add(loan);
+                System.out.println(loan);
+            }
+        }
+
+        if (activeLoans.isEmpty()) {
+            System.out.println("Esse cliente não tem nenhum empréstimo pendente");
+            return;
+        }
+
+        Loan chosen = null;
+        while (chosen == null) {
+            System.out.println("Digite o id do empréstimo para devolução (0 para cancelar): ");
+            int loanId = readInt();
+
+            if (loanId == 0) {
+                System.out.println("Devolução cancelada");
+                return;
+            }
+
+            for (Loan loan : activeLoans) {
+                if (loan.getId() == loanId) {
+                    chosen = loan;
+                    break;
+                }
+            }
+
+            if (chosen == null) {
+                System.err.println("Esse id não está na lista de empréstimos pendentes do cliente");
+            }
+        }
+
+        System.out.println("Confirma a devolução do empréstimo #" + chosen.getId() + "? (s/n)");
+        if (scanner.nextLine().equalsIgnoreCase("s")) {
+            try {
+                libraryService.markBookAsDelivered(chosen.getId());
+                System.out.println("Devolução registrada");
+            } catch (IllegalStateException | IllegalArgumentException e) {
+                System.err.println(e.getMessage());
+            }
+        } else {
+            System.out.println("Devolução cancelada");
+        }
+    }
+
+    private int readInt() {
+        try {
+            return Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    public void showMenu(){
         boolean exit = false;
         while (!exit){
             String menu = """
@@ -124,17 +180,19 @@ public class Menu {
                     3 - Buscar Livro
                     4 - Listar Clientes
                     5 - Adicionar Cliente
-                    6 - Cadastrar Emprestimo
-                    7 - Listar Emprestimos
+                    6 - Cadastrar Empréstimo
+                    7 - Listar Empréstimos
                     8 - Devolver Livro
+                    0 - Sair
                     """;
             System.out.print(menu);
-            int option = Integer.parseInt(scanner.nextLine());
+            int option = readInt();
 
             switch (option){
                 case 0:
                     System.out.println("Encerrando...");
                     exit = true;
+                    break;
                 case 1:
                     System.out.println("====Livros======");
                     System.out.println();
@@ -145,9 +203,7 @@ public class Menu {
                     libraryService.addBook(addBookMenu());
                     break;
                 case 3:
-                    System.out.println("Digite o nome do livro, id ou autor pra busca");
-                    String term = scanner.nextLine();
-                    libraryService.searchBook(term);
+                    searchBookMenu();
                     break;
                 case 4:
                     System.out.println("====Clientes Cadastrados====");
@@ -155,12 +211,7 @@ public class Menu {
                     libraryService.listCustomers();
                     break;
                 case 5:
-                    System.out.println("Adicionar Cliente");
-                    System.out.println("Digite o nome do cliente");
-                    String name = scanner.nextLine();
-                    System.out.println("Digite o email do cliente");
-                    String email = scanner.nextLine();
-                    libraryService.addCustomer(new Customer(name, email));
+                    addCustomerMenu();
                     break;
                 case 6:
                     System.out.println();
@@ -171,10 +222,10 @@ public class Menu {
                     libraryService.listLoans();
                     break;
                 case 8:
-                    teste();
-
+                    returnBook();
+                    break;
                 default:
-                    System.err.println("Opção Inválida!!!");
+                    System.err.println("Opção inválida!");
                     System.out.println("Insira uma opção válida...");
                     System.out.println();
                     break;

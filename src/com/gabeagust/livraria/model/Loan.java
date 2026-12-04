@@ -11,8 +11,7 @@ public class Loan {
     private final Customer customer;
     private final Book book;
     private LocalDate loanDate = LocalDate.now();
-    private LocalDate returnDate;// null enquanto o livro não volta
-    private boolean isClosed = false;
+    private LocalDate returnDate;
 
     public Loan(Customer customer, Book book) {
         this.customer = customer;
@@ -54,16 +53,10 @@ public class Loan {
         return id;
     }
 
-    public boolean isClosed(){return isClosed;}
-
-    public void setClosed(boolean closed) {
-        isClosed = closed;
-    }
-
     @Override
     public String toString() {
 
-        String ativo = isClosed ? "O livro ja foi devolvido" : "devolução pendendte";
+        String status = isActive() ? "Devolução pendente" : "O livro já foi devolvido";
 
         return """
             Empréstimo #%d
@@ -78,8 +71,7 @@ public class Loan {
                 customer.getName(),
                 customer.getEmail(),
                 loanDate.format(DATE_FORMAT),
-                ativo
-
+                status
         );
     }
 

@@ -1,11 +1,11 @@
 package com.gabeagust.livraria.model;
 
 import java.time.LocalDate;
-import java.util.Random;
 
 public class Author {
-    Random random = new Random();
-    private final Integer id = random.nextInt();
+    private static int nextId = 1;
+
+    private final Integer id = nextId++;
     private String name;
     private LocalDate dateOfBirth;
 

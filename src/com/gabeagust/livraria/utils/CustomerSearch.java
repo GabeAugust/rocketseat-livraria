@@ -40,13 +40,13 @@ public class CustomerSearch {
         String name = customer.getName().toLowerCase();
         String email = customer.getEmail().toLowerCase();
 
-        if (String.valueOf(customer.getId()).equals(term)) return 100; // id exato
-        if (name.equals(term)) return 90;                            // nome exato
-        if (name.startsWith(term)) return 70;                        // começo do nome
-        if ((" " + name).contains(" " + term)) return 50;            // começo de outra palavra
-        if (name.contains(term)) return 30;                          // meio do nome
-        if (email.startsWith(term)) return 20;                       // começo do e-mail
-        if (email.contains(term)) return 10;                         // meio do e-mail
-        return 0;                                                    // não encontrou
+        if (String.valueOf(customer.getId()).equals(term)) return 100;
+        if (name.equals(term)) return 90;
+        if (name.startsWith(term)) return 70;
+        if ((" " + name).contains(" " + term)) return 50;
+        if (name.contains(term)) return 30;
+        if (email.startsWith(term)) return 20;
+        if (email.contains(term)) return 10;
+        return 0;
     }
 }

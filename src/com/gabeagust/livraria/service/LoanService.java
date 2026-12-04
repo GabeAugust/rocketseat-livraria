@@ -10,7 +10,6 @@ import java.util.List;
 
 public class LoanService {
 
-
     public LoanService() {
     }
 
@@ -22,29 +21,5 @@ public class LoanService {
         book.setAvailable(false);
         return loan;
     }
-//
-//    public void returnBook(Book book) {
-//        Loan loan = findActiveLoan(book);
-//        loan.markAsReturned();
-//        book.setAvailable(true);
-//    }
 
-//    public List<Loan> listActiveLoans() {
-//        List<Loan> result = new ArrayList<>();
-//        for (Loan loan : library.getLoans()) {
-//            if (loan.isActive()) {
-//                result.add(loan);
-//            }
-//        }
-//        return result;
-//    }
-
-//    private Loan findActiveLoan(Book book) {
-//        for (Loan loan : library.getLoans()) {
-//            if (loan.getBook().equals(book) && loan.isActive()) {
-//                return loan;
-//            }
-//        }
-//        throw new IllegalStateException("Esse livro não está emprestado");
-//    }
 }
